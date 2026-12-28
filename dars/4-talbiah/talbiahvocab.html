@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Arabic for Understanding Ibadah</title>
+    <link rel="stylesheet" href="../../css/css.css">
+</head>
+
+<body>
+
+    <div id="lesson-content-page1" class="column-screen">
+        <header class="column-header">
+            <span class="title-ar" dir="rtl">المُفْرَدَاتُ والْاِقْتِبَاس</span>
+            <span class="title-en">Vocabulary and Quotation</span>
+            <div class="lesson-page-nav">
+                <button type="button" class="lesson-nav-pill active" dir="rtl" onclick="showLessonPage('lesson-content-page1')">النَّصُّ وَالِاقْتِبَاسُ</button>
+            </div>
+        </header>
+
+        <main class="column-flex-container">
+            <section class="column-card">
+                <h2 class="column-card-title" dir="rtl">التَّلْبِيَةُ</h2>
+                <div class="column-card-body" dir="rtl">
+                    <div class="ayah-row"><span class="basmala-badge"><strong>التَّلْبِيَةُ</strong></span></div>
+                    <div class="ayah-row"><span class="word-item"><strong style="color: red;">لَبَّيْكَ</strong></span> <span class="word-item"><strong style="color: blue;">اللَّهُمَّ</strong></span> لَبَّيْكَ،</div>
+                    <div class="ayah-row">لَبَّيْكَ <span class="word-item"><strong style="color: green;">لَا شَرِيكَ لَكَ</strong></span> لَبَّيْكَ،</div>
+                    <div class="ayah-row">إِنَّ <span class="word-item"><strong style="color: orange;">الْحَمْدَ</strong></span> <span class="word-item"><strong style="color: purple;">وَالنِّعْمَةَ</strong></span> لَكَ <span class="word-item"><strong style="color: brown;">وَالْمُلْكَ</strong></span>،</div>
+                    <div class="ayah-row"><span class="word-item"><strong style="color: green;">لَا شَرِيكَ لَكَ</strong></span>.</div>
+                </div>
+            </section>
+
+            <section class="column-card">
+                <h2 class="column-card-title" dir="rtl">الْاِقْتِبَاس</h2>
+                <div class="column-card-body" dir="rtl">
+                    <div class="ayah-row"><span class="basmala-badge"><strong>قَائِمَةُ الْمُفْرَدَاتِ</strong></span></div>
+                    <div class="ayah-row"><span class="word-item"><strong style="color: red;">اِسْتَجَبْتُ لِنِدَائِكَ</strong></span> (لَبَّيْكَ)</div>
+                    <div class="ayah-row"><span class="word-item"><strong style="color: blue;">يَا اللَّهُ</strong></span> (اللَّهُمَّ)</div>
+                    <div class="ayah-row"><span class="word-item"><strong style="color: green;">لَا مَثِيلَ وَلَا نِدَّ لَكَ</strong></span> (لَا شَرِيكَ لَكَ)</div>
+                    <div class="ayah-row"><span class="word-item"><strong style="color: orange;">الثَّنَاءُ وَالشُّكْرُ</strong></span> (الْحَمْدُ)</div>
+                    <div class="ayah-row"><span class="word-item"><strong style="color: purple;">الْفَضْلُ وَالْعَطَاءُ</strong></span> (النِّعْمَةُ)</div>
+                    <div class="ayah-row"><span class="word-item"><strong style="color: brown;">السُّلْطَانُ وَالتَّصَرُّفُ</strong></span> (الْمُلْكُ)</div>
+                </div>
+            </section>
+
+            <section class="column-card">
+                <h2 class="column-card-title" dir="rtl">التَّرْجَمَةُ</h2>
+                <div class="column-card-body" dir="rtl">
+                    <div class="ayah-row"><span class="word-item"><strong style="color: red;">I respond to Your call</strong></span>, <span class="word-item"><strong style="color: blue;">O Allah</strong></span>, I respond to Your call,</div>
+                    <div class="ayah-row">I respond to Your call, <span class="word-item"><strong style="color: green;">You have no partner</strong></span>, I respond to Your call,</div>
+                    <div class="ayah-row">indeed, all <span class="word-item"><strong style="color: orange;">praise</strong></span>, <span class="word-item"><strong style="color: purple;">bounty</strong></span>, and <span class="word-item"><strong style="color: brown;">sovereignty</strong></span> belong to You,</div>
+                    <div class="ayah-row"><span class="word-item"><strong style="color: green;">You have no partner</strong></span>.</div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="surah-footer">
+            <button id="back-to-choices" class="action-btn surah-back-btn" onclick="window.location.href='./talbiahchoice.html'">ارجع / Back to Topics</button>
+        </footer>
+    </div>
+
+    <script>
+        function showLessonPage(pageId) {
+            const pages = ['lesson-content-page1', 'lesson-content-page2', 'lesson-content-page3'];
+            pages.forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.style.display = (id === pageId) ? '' : 'none';
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nahu Labs</title>
+
+    <link rel="stylesheet" href="../css/css.css">
+
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="../assets/bgmusic.mpeg" type="audio/mpeg">
+    </audio>
+
+    <button id="music-toggle-btn" onclick="toggleMusic()" style="display: none;">
+        🔊
+    </button>
+    
+    <div id="qawaidlvl1-page1" class="quiz-page fade-in active">
+        <video id="level-video" autoplay playsinline>
+        <source src="../assets/qawaidlvl1.mp4" type="video/mp4">
+        </video>
+
+        <button id="skip-btn">واصل ⏭️</button>
+    </div>
+
+    <div id="qawaidlvl1-page2" class="quiz-page fade-in active" style="display: none;">
+        <div class="question-header">
+            <span class="q-number">الأسئلة 1</span>
+            <h2 class="question-text">اخْتَرِ الْإِجَابَةَ الصَّحِيحَةَ</h2>
+        </div>
+
+        <div class="question-card">
+            <h2 class="arabic-sentence">تَنْقَسِمُ الْجُمْلَةُ فِي اللُّغَةِ الْعَرَبِيَّةِ إِلَى نَوْعَيْنِ، هُمَا</h2>
+        </div>
+
+        <div class="mcq-options">
+            <button class="option-btn correct-option" onclick="selectMcq(this)">الْجُمْلَةُ الِاسْمِيَّةُ وَالْجُمْلَةُ الْفِعْلِيَّةُ</button>
+            <button class="option-btn" onclick="selectMcq(this)">الْجُمْلَةُ الِاسْمِيَّةُ وَالْجُمْلَةُ الْخَبَرِيَّةُ</button>
+            <button class="option-btn" onclick="selectMcq(this)">الْجُمْلَةُ الْفِعْلِيَّةُ وَالْجُمْلَةُ الْإِنْشَائِيَّةُ</button>
+        </div>
+
+      <button class="eval-btn" onclick="checkAnswer(this)">إجابة</button>
+
+        <div class="status-popup-row">
+            <div class="answer-evaluation-yes popup-box" style="display: none;">
+                <span>أحسنت! إجابة صحيحة 🎉</span>
+            </div>
+
+            <div class="answer-evaluation-no popup-box" style="display: none;">
+                <span>إجابة خاطئة ❌</span>
+            </div>
+        </div>
+    
+        <button class="next-page-btn" style="display: none;" onclick="goToNextPage()">
+            الصفحة التالية ➡️
+        </button>
+
+    </div>
+
+    <div id="qawaidlvl1-page3" class="quiz-page fade-in active" style="display: none;">
+        <div class="question-header">
+            <span class="q-number">الأسئلة 2</span>
+            <h2 class="question-text"> حَدِّد نَوْعَ الْجُمَلِ (جُمْلَةٌ اسْمِيَّةٌ)  أَوْ (جُمْلَةٌ فِعْلِيَّةٌ)  فِي الْمَكَانِ الْمُنَاسِبِ</h2>
+        </div>
+
+        <div class="question-card">
+            <h2 class="arabic-sentence">خَرَجَ الْمُعَلِّمُ مِنَ الْفَصْلِ</h2>
+        </div>
+
+        <div class="mcq-options">
+            <button class="option-btn" onclick="selectMcq(this)">جملة اسمية</button>
+            <button class="option-btn correct-option" onclick="selectMcq(this)">جملة فعلية</button>
+        </div>
+
+        <button class="eval-btn" onclick="checkAnswer(this)">إجابة</button>
+
+        <div class="status-popup-row">
+            <div class="answer-evaluation-yes popup-box" style="display: none;">
+                <span>أحسنت! إجابة صحيحة 🎉</span>
+            </div>
+
+            <div class="answer-evaluation-no popup-box" style="display: none;">
+                <span>إجابة خاطئة ❌</span>
+            </div>
+        </div>
+    
+        <button class="next-page-btn" style="display: none;" onclick="goToNextPage()">
+            الصفحة التالية ➡️
+        </button>
+    </div>
+
+    <div id="qawaidlvl1-page4" class="quiz-page fade-in active" style="display: none;">
+        <div class="question-header">
+            <span class="q-number">الأسئلة 3</span>
+            <h2 class="question-text">حَدِّد نَوْعَ الْجُمَلِ (جُمْلَةٌ اسْمِيَّةٌ) أَوْ (جُمْلَةٌ فِعْلِيَّةٌ) فِي الْمَكَانِ الْمُنَاسِبِ</h2>
+        </div>
+
+        <div class="question-card">
+            <h2 class="arabic-sentence">السَّمَاءُ صَافِيَةٌ</h2>
+        </div>
+
+        <div class="mcq-options">
+            <button class="option-btn correct-option" onclick="selectMcq(this)">الجملة الاسمية</button>
+            <button class="option-btn" onclick="selectMcq(this)">الجملة الفعلية</button>
+        </div>
+
+      <button class="eval-btn" onclick="checkAnswer(this)">إجابة</button>
+
+        <div class="status-popup-row">
+            <div class="answer-evaluation-yes popup-box" style="display: none;">
+                <span>أحسنت! إجابة صحيحة 🎉</span>
+            </div>
+
+            <div class="answer-evaluation-no popup-box" style="display: none;">
+                <span>إجابة خاطئة ❌</span>
+            </div>
+        </div>
+    
+        <button class="next-page-btn" style="display: none;" onclick="goToNextPage()">
+            الصفحة التالية ➡️
+        </button>
+    </div>
+
+    <div id="qawaidlvl1-page5" class="quiz-page fade-in active" style="display: none;">
+        <div class="question-header">
+            <span class="q-number">الأسئلة 4</span>
+            <h2 class="question-text">حَدِّد نَوْعَ الْجُمَلِ (جُمْلَةٌ اسْمِيَّةٌ) أَوْ (جُمْلَةٌ فِعْلِيَّةٌ) فِي الْمَكَانِ الْمُنَاسِبِ</h2>
+        </div>
+
+        <div class="question-card">
+            <h2 class="arabic-sentence">قَرَأَتْ فَاطِمَةُ الْقِصَّةَ</h2>
+        </div>
+
+        <div class="mcq-options">
+            <button class="option-btn" onclick="selectMcq(this)">الجملة الاسمية</button>
+            <button class="option-btn correct-option" onclick="selectMcq(this)">الجملة الفعلية</button>
+        </div>
+
+      <button class="eval-btn" onclick="checkAnswer(this)">إجابة</button>
+
+        <div class="status-popup-row">
+            <div class="answer-evaluation-yes popup-box" style="display: none;">
+                <span>أحسنت! إجابة صحيحة 🎉</span>
+            </div>
+
+            <div class="answer-evaluation-no popup-box" style="display: none;">
+                <span>إجابة خاطئة ❌</span>
+            </div>
+        </div>
+    
+        <button class="next-page-btn" style="display: none;" onclick="goToNextPage()">
+            الصفحة التالية ➡️
+        </button>
+    </div>
+
+    <!-- soalan susun -->
+
+    <div id="qawaidlvl1-page6" class="quiz-page fade-in active" style="display: none;">
+        <div class="question-header">
+            <span class="q-number">الأسئلة 5</span>
+            <h2 class="question-text">رَتِّبِ الْكَلِمَاتِ الْآتِيَةَ لِتَكُونَ جُمْلَةً صَحِيحَةً حَسَبَ الْمَطْلُوبِ</h2>
+        </div>
+
+        <div class="question-card">
+            <h2 class="arabic-sentence">مُفِيدٌ – الْكِتَاب</h2>
+        </div>
+
+        <div>
+            <h3 class="arabic-sentence">جُمْلَةٌ اسْمِيَّةٌ</h3>
+        </div>
+
+        <div class="sentence-zone sentence-box" dir="rtl" class="sentence-zone" ondragover="allowDrop(event)" ondrop="handleDrop(event, this)">
+        </div>
+
+        <div class="options-zone" dir="rtl" ondragover="allowDrop(event)" ondrop="handleDrop(event, this)">
+            <button id="word-1-1" class="drag-item" draggable="true" ondragstart="handleDragStart(event)" onclick="handleTap(this)">مُفِيدٌ</button>
+            <button id="word-1-2" class="drag-item" draggable="true" ondragstart="handleDragStart(event)" onclick="handleTap(this)">الْكِتَاب</button>
+        </div>
+
+        <button class="eval-btn" data-answer="word-1-2,word-1-1" onclick="checkSentence(this)">إجابة</button>
+
+            <div class="answer-evaluation-yes popup-box" style="display: none;">
+                <span>أحسنت! إجابة صحيحة 🎉</span>
+            </div>
+
+            <div class="answer-evaluation-no popup-box" style="display: none;">
+                <span>إجابة خاطئة ❌</span>
+            </div>
+    
+        <button type="button" class="next-page-btn" style="display: none;" onclick="goToNextPage()">
+            الصفحة التالية ➡️
+        </button>
+    </div>
+
+    <div id="qawaidlvl1-page7" class="quiz-page fade-in active" style="display: none;">
+        <div class="question-header">
+            <span class="q-number">الأسئلة 6</span>
+            <h2 class="question-text">رَتِّبِ الْكَلِمَاتِ الْآتِيَةَ لِتَكُونَ جُمْلَةً صَحِيحَةً حَسَبَ الْمَطْلُوبِ</h2>
+        </div>
+
+        <div class="question-card">
+            <h2 class="arabic-sentence">إِلَى الْمَدْرَسَةِ – ذَهَبَ – أَحْمَدُ</h2>
+        </div>
+
+        <div>
+            <h3 class="arabic-sentence">جُمْلَةٌ فِعْلِيَّةٌ</h3>
+        </div>
+
+        <div class="sentence-zone sentence-box" dir="rtl" class="sentence-zone" ondragover="allowDrop(event)" ondrop="handleDrop(event, this)">
+        </div>
+
+        <div class="options-zone" dir="rtl" ondragover="allowDrop(event)" ondrop="handleDrop(event, this)">
+            <button id="word-2-1" class="drag-item" draggable="true" ondragstart="handleDragStart(event)" onclick="handleTap(this)">إِلَى الْمَدْرَسَةِ</button>
+            <button id="word-2-2" class="drag-item" draggable="true" ondragstart="handleDragStart(event)" onclick="handleTap(this)">ذَهَبَ</button>
+            <button id="word-2-3" class="drag-item" draggable="true" ondragstart="handleDragStart(event)" onclick="handleTap(this)">أَحْمَدُ</button>
+        </div>
+
+        <button class="eval-btn" data-answer="word-2-2,word-2-3,word-2-1" onclick="checkSentence(this)">إجابة</button>
+
+            <div class="answer-evaluation-yes popup-box" style="display: none;">
+                <span>أحسنت! إجابة صحيحة 🎉</span>
+            </div>
+
+            <div class="answer-evaluation-no popup-box" style="display: none;">
+                <span>إجابة خاطئة ❌</span>
+            </div>
+    
+        <button type="button" class="next-page-btn" style="display: none;" onclick="goToNextPage()">
+            الصفحة التالية ➡️
+        </button>
+    </div>
+
+    <div id="qawaidlvl1-page8" class="quiz-page fade-in active" style="display: none;">
+        <div class="question-header">
+            <span class="q-number">الأسئلة 7</span>
+            <h2 class="question-text">رَتِّبِ الْكَلِمَاتِ الْآتِيَةَ لِتَكُونَ جُمْلَةً صَحِيحَةً حَسَبَ الْمَطْلُوبِ</h2>
+        </div>
+
+        <div class="question-card">
+            <h3 class="arabic-sentence">وَاسِعَةٌ – الْحَدِيقَةُ</h3>
+        </div>
+
+        <div>
+            <h3 class="arabic-sentence">جُمْلَةٌ اسْمِيَّةٌ</h3>
+        </div>
+
+        <div class="sentence-zone sentence-box" dir="rtl" class="sentence-zone" ondragover="allowDrop(event)" ondrop="handleDrop(event, this)">
+        </div>
+
+        <div class="options-zone" dir="rtl" ondragover="allowDrop(event)" ondrop="handleDrop(event, this)">
+            <button id="word-3-1" class="drag-item" draggable="true" ondragstart="handleDragStart(event)" onclick="handleTap(this)">وَاسِعَةٌ</button>
+            <button id="word-3-2" class="drag-item" draggable="true" ondragstart="handleDragStart(event)" onclick="handleTap(this)">الْحَدِيقَةُ</button>
+        </div>
+
+        <button class="eval-btn" data-answer="word-3-2,word-3-1" onclick="checkSentence(this)">إجابة</button>
+
+            <div class="answer-evaluation-yes popup-box" style="display: none;">
+                <span>أحسنت! إجابة صحيحة 🎉</span>
+            </div>
+
+            <div class="answer-evaluation-no popup-box" style="display: none;">
+                <span>إجابة خاطئة ❌</span>
+            </div>
+    
+        <button type="button" class="next-page-btn" style="display: none;" onclick="goToNextPage()">
+            الصفحة التالية ➡️
+        </button>
+    </div>
+
+    <!-- Soalan Tentukan -->
+
+    <div id="qawaidlvl1-page9" class="quiz-page fade-in active" style="display: none;">
+        <div class="question-header">
+            <span class="q-number">الأسئلة 8</span>
+            <h2 class="question-text">اسْتَخْرِجِ الْفِعْلَ مِنَ الْجُمَلِ الْفِعْلِيَّةِ وَالِاسْمَ الْأَوَّلَ مِنَ الْجُمَلِ الِاسْمِيَّةِ</h2>
+        </div>
+
+        <div class="question-card">
+            <h2 class="arabic-sentence">خَرَجَ الْمُعَلِّمُ مِنَ الْفَصْل</h2>
+        </div>
+
+        <div class="determine-container">
+            <label>الْجَوَابُ</label>
+                <input type="text" class="determine-pos text-input arabic-input" placeholder="اكتب الإجابة هنا...">
+        </div>
+
+            <button class="eval-btn" 
+                data-determine="خَرَجَ,خرج" 
+                onclick="checkDetermine(this)">إجابة
+            </button>
+
+            <div class="answer-evaluation-yes popup-box" style="display: none;">
+                <span>أحسنت! إجابة صحيحة 🎉</span>
+            </div>
+
+            <div class="answer-evaluation-no popup-box" style="display: none;">
+                <span>إجابة خاطئة ❌</span>
+            </div>
+    
+        <button type="button" class="next-page-btn" style="display: none;" onclick="goToNextPage()">
+            الصفحة التالية ➡️
+        </button>
+    </div>
+
+    <div id="qawaidlvl1-page10" class="quiz-page fade-in active" style="display: none;">
+        <div class="question-header">
+            <span class="q-number">الأسئلة 9</span>
+            <h2 class="question-text">اسْتَخْرِجِ الْفِعْلَ مِنَ الْجُمَلِ الْفِعْلِيَّةِ وَالِاسْمَ الْأَوَّلَ مِنَ الْجُمَلِ الِاسْمِيَّةِ</h2>
+        </div>
+
+        <div class="question-card">
+            <h2 class="arabic-sentence">السَّمَاءُ صَافِيَةٌ</h2>
+        </div>
+
+        <div class="determine-container">
+            <label>الْجَوَابُ</label>
+                <input type="text" class="determine-pos text-input arabic-input" placeholder="اكتب الإجابة هنا...">
+        </div>
+
+            <button class="eval-btn" 
+                data-determine="السَّمَاءُ,السماء" 
+                onclick="checkDetermine(this)">إجابة
+            </button>
+        
+            <div class="answer-evaluation-yes popup-box" style="display: none;">
+                <span>أحسنت! إجابة صحيحة 🎉</span>
+            </div>
+
+            <div class="answer-evaluation-no popup-box" style="display: none;">
+                <span>إجابة خاطئة ❌</span>
+            </div>
+
+        <button type="button" class="next-page-btn" style="display: none;" onclick="goToNextPage()">
+            الصفحة التالية ➡️
+        </button>
+    </div>
+
+    <div id="qawaidlvl1-page11" class="quiz-page fade-in active" style="display: none;">
+        <div class="question-header">
+            <span class="q-number">الأسئلة 10</span>
+            <h2 class="question-text">اسْتَخْرِجِ الْفِعْلَ مِنَ الْجُمَلِ الْفِعْلِيَّةِ وَالِاسْمَ الْأَوَّلَ مِنَ الْجُمَلِ الِاسْمِيَّةِ</h2>
+        </div>
+
+        <div class="question-card">
+            <h2 class="arabic-sentence">قَرَأَتْ فَاطِمَةُ الْقِصَّةَ</h2>
+        </div>
+
+        <div class="determine-container">
+            <label>الْجَوَابُ</label>
+                <input type="text" class="determine-pos text-input arabic-input" placeholder="اكتب الإجابة هنا...">
+        </div>
+
+            <button class="eval-btn" 
+                data-determine="قَرَأَتْ,قرأت" 
+                onclick="checkDetermine(this)">إجابة
+            </button>
+        
+            <div class="answer-evaluation-yes popup-box" style="display: none;">
+                <span>أحسنت! إجابة صحيحة 🎉</span>
+            </div>
+
+            <div class="answer-evaluation-no popup-box" style="display: none;">
+                <span>إجابة خاطئة ❌</span>
+            </div>
+
+        <button type="button" class="next-page-btn" style="display: none;" onclick="goToNextPage()">
+            الصفحة التالية ➡️
+        </button>
+    </div>
+
+<div id="result-page" style="display: none; text-align: center;" class="quiz-page">
+        <h2>النتيجة</h2>
+        <h1 id="score-display" style="font-size: 3rem; color: #4CAF50; margin: 20px 0;">0 / 0</h1>
+
+        <div style="margin-top: 30px; display: flex; flex-direction: column; gap: 15px; align-items: center;">
+            <button class="note-button" onclick="gotoNotes(this)" style="padding: 12px 30px; font-size: 1.1rem; cursor: pointer;">المذكرات 📚</button>
+        
+            <button id="finish-course-btn" class="eval-btn" style="display: none; background-color: #4CAF50;">
+                انتهاء 🏆
+            </button>
+        </div>
+    </div>
+
+    <div id="note-page" class="notes-page-container" style="display: none; padding: 20px; max-width: 800px; margin: 0 auto;" dir="rtl">
+        
+        <style>
+            .notes-page-container, .notes-card, .content-box, .box-body {
+                height: auto !important;
+                max-height: none !important;
+                overflow: visible !important;
+                word-wrap: break-word !important;
+                overflow-wrap: break-word !important;
+                font-family: 'Amiri', Arial, sans-serif;
+            }
+            .content-box {
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                margin-bottom: 12px;
+                background: #fdfdfd;
+            }
+            .box-header {
+                padding: 15px;
+                background: #f1f1f1;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                border-radius: 8px 8px 0 0;
+            }
+            .box-body {
+                padding: 15px;
+                border-top: 1px solid #eee;
+                background: #ffffff;
+            }
+            .box-body p {
+                margin: 8px 0;
+                line-height: 1.6;
+            }
+        </style>
+
+        <div class="notes-header" style="text-align: center; margin-bottom: 25px;">
+            <h2>مُذَكِّرَاتُ الدَّرْسِ 📚</h2>
+        </div>
+
+        <div class="notes-content">
+            <div class="notes-card">
+                <div class="card-icon">💡</div>
+                <h3 class="card-title">أَنْوَاعُ الْجُمْلَةِ وَالْأَمْثِلَةُ</h3>
+                <div class="example-grid">
+                    <div class="example-item"><strong>١)</strong> نَامَ الطِّفْلُ</div>
+                    <div class="example-item"><strong>٢)</strong> كَتَبَ الطَّالِبُ الدَّرْسَ</div>
+                    <div class="example-item"><strong>٣)</strong> الطَّالِبُ مُجْتَهِدٌ</div>
+                    <div class="example-item"><strong>٤)</strong> الشَّجَرَةُ مُثْمِرَةٌ</div>
+                </div>
+            </div>
+
+            <div class="notes-card analysis-card">
+                <h3 class="card-title">البحث والشرح</h3>
+                <p>إِذَا تَأَمَّلْتَ الْمِثَالَيْنِ الْأَوَّلَ وَالثَّانِيَ وَجَدْتَ أَنَّ كِلَيْهِمَا بَدَأَ <strong>بِالْفِعْلِ</strong>. فَالْمِثَالُ الْأَوَّلُ بَدَأَ بِالْفِعْلِ <span class="highlight-blue">(نَامَ)</span>، وَالْمِثَالُ الثَّانِي بَدَأَ بِالْفِعْلِ <span class="highlight-blue">(كَتَبَ)</span>. وَلِذَلِكَ تُسَمَّى الْجُمْلَةُ الَّتِي تَبْدَأُ بِفِعْلٍ <strong>جُمْلَةً فِعْلِيَّةً.</strong>.</p>
+                <p>وَإِذَا تَأَمَّلْتَ الْمِثَالَيْنِ الثَّالِثَ وَالرَّابِعَ وَجَدْتَ أَنَّ كُلًّا مِنْهُمَا بَدَأَ<strong>بِاسْمٍ</strong>. فَالْمِثَالُ الثَّالِثُ بَدَأَ بِالِاسْمِ <span class="highlight-blue">(الطَّالِبُ)</span>، وَالْمِثَالُ الرَّابِعُ بَدَأَ بِالِاسْمِ <span class="highlight-blue">(الشَّجَرَةُ)</span>. وَلِذَلِكَ تُسَمَّى الْجُمْلَةُ الَّتِي تَبْدَأُ بِاسْمٍ<strong>جُمْلَةً اسْمِيَّةً.</strong>.</p>
+            </div>
+
+            <div class="notes-card rule-card">
+                <div class="card-icon">📌</div>
+                <h3 class="card-title">الْخُلَاصَةُ</h3>
+                <div class="rule-box">
+                    <p>الْجُمْلَةُ فِي اللُّغَةِ الْعَرَبِيَّةِ نَوْعَانِ:</p>
+                    <ul>
+                        <li><span class="badge verbal">١</span> <strong>الْجُمْلَةُ الْفِعْلِيَّةُ:</strong> وَهِيَ الْجُمْلَةُ الَّتِي تَبْدَأُ بِفِعْلٍ.</li>
+                        <li><span class="badge nominal">٢</span> <strong>الْجُمْلَةُ الِاسْمِيَّةُ:</strong> وَهِيَ الْجُمْلَةُ الَّتِي تَبْدَأُ بِاسْمٍ.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="notes-card">
+                <h3 class="card-title" style="margin-bottom: 15px;">الإعراب</h3>
+                
+                <div class="content-box">
+                    <div class="box-header">
+                        <h3>١) نَامَ الطِّفْلُ</h3>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="box-body">
+                        <p><strong>نام:</strong> فعل ماض مبني على الفتح الظاهر.</p>
+                        <p><strong>الطفل:</strong> فاعل مرفوع وعلامة رفعه الضمة الظاهرة على آخره.</p>
+                    </div>
+                </div>
+
+                <div class="content-box">
+                    <div class="box-header">
+                        <h3>٢) كَتَبَ الطَّالِبُ الدَّرْسَ</h3>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="box-body">
+                        <p><strong>كتب:</strong> فعل ماض مبني على الفتح الظاهر.</p>
+                        <p><strong>الطالب:</strong> فاعل مرفوع وعلامة رفعه الضمة الظاهرة على آخره.</p>
+                        <p><strong>الدرس:</strong> مفعول به منصوب وعلامة نصبه الفتحة الظاهرة.</p>
+                    </div>
+                </div>
+
+                <div class="content-box">
+                    <div class="box-header">
+                        <h3>٣) الطَّالِبُ مُجْتَهِدٌ</h3>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="box-body">
+                        <p><strong>الطالب:</strong> مبتدأ مرفوع وعلامة رفعه الضمة الظاهرة</p>
+                        <p><strong>مجتهد:</strong> خبر مرفوع وعلامة رفعه الضمة الظاهرة</p>
+                    </div>
+                </div>
+
+                <div class="content-box">
+                    <div class="box-header">
+                        <h3>٤) الشَّجَرَةُ مُثْمِرَةٌ</h3>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="box-body">
+                        <p><strong>الشجرة:</strong> مبتدأ مرفوع وعلامة رفعه الضمة الظاهرة.</p>
+                        <p><strong>مثمرة:</strong> خبر مرفوع وعلامة رفعه الضمة الظاهرة.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <button id="retry-btn" class="eval-btn" style="background-color: #f44336; display: none;" onclick="startRetry()">
+                إعادة المحاولة 🔄
+            </button>
+        </div>    
+
+
+        <div style="text-align: center; margin-top: 30px; margin-bottom: 20px;">
+            <button class="eval-btn" onclick="closeNotes()" style="background-color: #555555;">الرجوع للنتيجة ↩️</button>
+        </div>
+    </div>
+
+    <script src="./qawaidlvl1.js"></script>
+</body>
+</html>

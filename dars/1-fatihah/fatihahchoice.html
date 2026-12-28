@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Select Surah - Arabic for Understanding Ibadah</title>
+    <link rel="stylesheet" href="../../css/css.css">
+</head>
+<body>
+
+    <div id="surah-menu-page" class="surah-screen">
+        <header class="surah-header">
+            <h2>سُورَةُ الْفَاتِحَةُ</h2>
+            <p>Surah an-Fatihah</p>
+        </header>
+
+        <div id="surah-grid" class="surah-grid-container">
+            <button type="button" class="surah-card" aria-label="التَّرْجَمَة - Translation" onclick="window.location.href='./fatihahcontent.html'">
+                <img class="surah-choice-img" src="../../assets/1tarjamah.png" alt="التَّرْجَمَة">
+                <span class="surah-name-ar" dir="rtl">التَّرْجَمَة</span>
+                <span class="surah-name-en">Translation</span>
+            </button>
+
+            <button type="button" class="surah-card" aria-label="الْمُفْرَدَات والْاِقْتِبَاس - Vocabularies and Quotation" onclick="window.location.href='./fatihahvocab.html'">
+                <img class="surah-choice-img" src="../../assets/2vocab.png" alt="الْمُفْرَدَات والْاِقْتِبَاس">
+                <span class="surah-name-ar" dir="rtl">الْمُفْرَدَات والْاِقْتِبَاس</span>
+                <span class="surah-name-en">Vocabularies and Quotation</span>
+            </button>
+
+            <button type="button" class="surah-card" aria-label="الْمَحَاوِر - Axis" onclick="window.location.href='./fatihahaxis.html'">
+                <img class="surah-choice-img" src="../../assets/3mihwar.png" alt="الْمَحَاوِر">
+                <span class="surah-name-ar" dir="rtl">الْمَحَاوِر</span>
+                <span class="surah-name-en">Axis</span>
+            </button>
+
+            <button type="button" class="surah-card" aria-label="التَّدْرِيبَات - Exercises" onclick="window.location.href='./fatihahtadrib.html'">
+                <img class="surah-choice-img" src="../../assets/4tadrib.png" alt="التَّدْرِيبَات">
+                <span class="surah-name-ar" dir="rtl">التَّدْرِيبَات</span>
+                <span class="surah-name-en">Exercises</span>
+            </button>
+        </div>
+
+        <footer class="surah-footer">
+            <button id="back-to-choices" class="action-btn surah-back-btn">ارجع / Back to Topics</button>
+        </footer>
+    </div>
+
+    <script src="../js/choice.js"></script>
+</body>
+</html>

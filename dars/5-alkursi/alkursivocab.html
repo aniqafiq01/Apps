@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Arabic for Understanding Ibadah</title>
+    <link rel="stylesheet" href="../../css/css.css">
+</head>
+
+<body>
+
+    <div id="lesson-content-page1" class="column-screen">
+        <header class="column-header">
+            <span class="title-ar" dir="rtl">المُفْرَدَاتُ والْاِقْتِبَاس</span>
+            <span class="title-en">Vocabulary and Quotation</span>
+            <div class="lesson-page-nav">
+                <button type="button" class="lesson-nav-pill active" dir="rtl" onclick="showLessonPage('lesson-content-page1')">النَّصُّ وَالِاقْتِبَاسُ</button>
+            </div>
+        </header>
+
+        <main class="column-flex-container">
+            <section class="column-card">
+                <h2 class="column-card-title" dir="rtl">آيَةُ الْكُرْسِيِّ</h2>
+                <div class="column-card-body" dir="rtl">
+                    <div class="ayah-row"><span class="basmala-badge"><strong>[الْبَقَرَةُ: 255]</strong></span></div>
+                    <div class="ayah-row">اللَّهُ لَا إِلَهَ إِلَّا هُوَ <span class="word-item"><strong style="color: red;">الْحَيُّ</strong></span> <span class="word-item"><strong style="color: blue;">الْقَيُّومُ</strong></span>،</div>
+                    <div class="ayah-row">لَا تَأْخُذُهُ <span class="word-item"><strong style="color: green;">سِنَةٌ</strong></span> وَلَا <span class="word-item"><strong style="color: orange;">نَوْمٌ</strong></span>،</div>
+                    <div class="ayah-row">لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ، مَنْ ذَا الَّذِي <span class="word-item"><strong style="color: purple;">يَشْفَعُ</strong></span> عِنْدَهُ إِلَّا بِإِذْنِهِ،</div>
+                    <div class="ayah-row">يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا <span class="word-item"><strong style="color: brown;">يُحِيطُونَ</strong></span> بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ،</div>
+                    <div class="ayah-row">وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَئُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ.</div>
+                </div>
+            </section>
+
+            <section class="column-card">
+                <h2 class="column-card-title" dir="rtl">الْاِقْتِبَاس</h2>
+                <div class="column-card-body" dir="rtl">
+                    <div class="ayah-row"><span class="basmala-badge"><strong>قَائِمَةُ الْمُفْرَدَاتِ</strong></span></div>
+                    <div class="ayah-row"><span class="word-item"><strong style="color: red;">الْبَاقِي / الَّذِي لَا يَمُوتُ</strong></span> (الْحَيُّ)</div>
+                    <div class="ayah-row"><span class="word-item"><strong style="color: blue;">الْقَائِمُ بِنَفْسِهِ الْمُدَبِّرُ لِجَمِيعِ الْمَخْلُوقَاتِ</strong></span> (الْقَيُّومُ)</div>
+                    <div class="ayah-row"><span class="word-item"><strong style="color: green;">نُعَاسٌ خَفِيفٌ</strong></span> (سِنَةٌ)</div>
+                    <div class="ayah-row"><span class="word-item"><strong style="color: orange;">رُقَادٌ</strong></span> (نَوْمٌ)</div>
+                    <div class="ayah-row"><span class="word-item"><strong style="color: purple;">يَتَوَسَّطُ لِغَيْرِهِ</strong></span> (يَشْفَعُ)</div>
+                    <div class="ayah-row"><span class="word-item"><strong style="color: brown;">يَشْمَلُونَ</strong></span> (يُحِيطُونَ)</div>
+                </div>
+            </section>
+
+            <section class="column-card">
+                <h2 class="column-card-title" dir="rtl">التَّرْجَمَةُ</h2>
+                <div class="column-card-body" dir="rtl">
+                    <div class="ayah-row">Allah — there is no god except Him. He is <span class="word-item"><strong style="color: red;">the Ever-Living</strong></span> and <span class="word-item"><strong style="color: blue;">the Sustainer of all things</strong></span>.</div>
+                    <div class="ayah-row">Neither <span class="word-item"><strong style="color: green;">drowsiness</strong></span> nor <span class="word-item"><strong style="color: orange;">sleep</strong></span> overtakes Him.</div>
+                    <div class="ayah-row">Who is it that <span class="word-item"><strong style="color: purple;">intercedes</strong></span> with Him except by His permission?</div>
+                    <div class="ayah-row">They do not <span class="word-item"><strong style="color: brown;">encompass</strong></span> anything of His knowledge except what He wills.</div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="surah-footer">
+            <button id="back-to-choices" class="action-btn surah-back-btn" onclick="window.location.href='./alkursichoice.html'">ارجع / Back to Topics</button>
+        </footer>
+    </div>
+
+    <script>
+        function showLessonPage(pageId) {
+            const pages = ['lesson-content-page1', 'lesson-content-page2', 'lesson-content-page3'];
+            pages.forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.style.display = (id === pageId) ? '' : 'none';
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>

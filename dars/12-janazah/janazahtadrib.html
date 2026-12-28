@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arabic for Understanding Ibadah</title>
+    <link rel="stylesheet" href="../../css/css.css">
+</head>
+
+<body>
+    <div id="lesson-content-page1" class="quiz-page fade-in active">
+        <div class="question-header">
+            <span class="q-number">الأسئلة 1</span>
+            <h2 class="question-text">اِمْلَأِ الْفَرَاغَ بِالْكَلِمَةِ الْمُنَاسِبَةِ مِنَ الْقَائِمَةِ</h2>
+        </div>
+
+        <div class="question-card" dir="rtl">
+            <h2 class="arabic-sentence">يَدْعُو الْمُسْلِمُ لِلْمَيِّتِ بِأَنْ يُوَسِّعَ اللَّهُ ____هُ.</h2>
+        </div>
+
+        <div class="mcq-options">
+            <button class="option-btn correct-option" onclick="selectMcq(this)">قَبْرَ</button>
+            <button class="option-btn" onclick="selectMcq(this)">يَدُلُّ</button>
+            <button class="option-btn" onclick="selectMcq(this)">عَذَابِ</button>
+            <button class="option-btn" onclick="selectMcq(this)">يُدْخِلَ</button>
+            <button class="option-btn" onclick="selectMcq(this)">يَغْفِرُ</button>
+        </div>
+
+        <button class="eval-btn" onclick="checkAnswer(this)">إجابة</button>
+
+        <div class="status-popup-row">
+            <div class="answer-evaluation-yes popup-box" style="display: none;">
+                <span>أحسنت! إجابة صحيحة 🎉</span>
+            </div>
+
+            <div class="answer-evaluation-no popup-box" style="display: none;">
+                <span>إجابة خاطئة ❌</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="lesson-content-page2" class="quiz-page fade-in active" style="display: none;">
+        <div class="question-header">
+            <span class="q-number">الأسئلة 2</span>
+            <h2 class="question-text">اِمْلَأِ الْفَرَاغَ بِالْكَلِمَةِ الْمُنَاسِبَةِ مِنَ الْقَائِمَةِ</h2>
+        </div>
+
+        <div class="question-card" dir="rtl">
+            <h2 class="arabic-sentence">هَذَا الدُّعَاءُ ____ عَلَى التَّرَاحُمِ بَيْنَ الْمُسْلِمِينَ.</h2>
+        </div>
+
+        <div class="mcq-options">
+            <button class="option-btn" onclick="selectMcq(this)">قَبْرَ</button>
+            <button class="option-btn correct-option" onclick="selectMcq(this)">يَدُلُّ</button>
+            <button class="option-btn" onclick="selectMcq(this)">عَذَابِ</button>
+            <button class="option-btn" onclick="selectMcq(this)">يُدْخِلَ</button>
+            <button class="option-btn" onclick="selectMcq(this)">يَغْفِرُ</button>
+        </div>
+
+        <button class="eval-btn" onclick="checkAnswer(this)">إجابة</button>
+
+        <div class="status-popup-row">
+            <div class="answer-evaluation-yes popup-box" style="display: none;">
+                <span>أحسنت! إجابة صحيحة 🎉</span>
+            </div>
+
+            <div class="answer-evaluation-no popup-box" style="display: none;">
+                <span>إجابة خاطئة ❌</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="lesson-content-page3" class="quiz-page fade-in active" style="display: none;">
+        <div class="question-header">
+            <span class="q-number">الأسئلة 3</span>
+            <h2 class="question-text">اِمْلَأِ الْفَرَاغَ بِالْكَلِمَةِ الْمُنَاسِبَةِ مِنَ الْقَائِمَةِ</h2>
+        </div>
+
+        <div class="question-card" dir="rtl">
+            <h2 class="arabic-sentence">يَتَضَمَّنُ الدُّعَاءُ طَلَبَ الْحِمَايَةِ مِنْ ____ الْقَبْرِ.</h2>
+        </div>
+
+        <div class="mcq-options">
+            <button class="option-btn" onclick="selectMcq(this)">قَبْرَ</button>
+            <button class="option-btn" onclick="selectMcq(this)">يَدُلُّ</button>
+            <button class="option-btn correct-option" onclick="selectMcq(this)">عَذَابِ</button>
+            <button class="option-btn" onclick="selectMcq(this)">يُدْخِلَ</button>
+            <button class="option-btn" onclick="selectMcq(this)">يَغْفِرُ</button>
+        </div>
+
+        <button class="eval-btn" onclick="checkAnswer(this)">إجابة</button>
+
+        <div class="status-popup-row">
+            <div class="answer-evaluation-yes popup-box" style="display: none;">
+                <span>أحسنت! إجابة صحيحة 🎉</span>
+            </div>
+
+            <div class="answer-evaluation-no popup-box" style="display: none;">
+                <span>إجابة خاطئة ❌</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="lesson-content-page4" class="quiz-page fade-in active" style="display: none;">
+        <div class="question-header">
+            <span class="q-number">الأسئلة 4</span>
+            <h2 class="question-text">اِمْلَأِ الْفَرَاغَ بِالْكَلِمَةِ الْمُنَاسِبَةِ مِنَ الْقَائِمَةِ</h2>
+        </div>
+
+        <div class="question-card" dir="rtl">
+            <h2 class="arabic-sentence">يَسْأَلُ الْمُسْلِمُ اللَّهَ أَنْ ____ الْمَيِّتَ الْجَنَّةَ.</h2>
+        </div>
+
+        <div class="mcq-options">
+            <button class="option-btn" onclick="selectMcq(this)">قَبْرَ</button>
+            <button class="option-btn" onclick="selectMcq(this)">يَدُلُّ</button>
+            <button class="option-btn" onclick="selectMcq(this)">عَذَابِ</button>
+            <button class="option-btn correct-option" onclick="selectMcq(this)">يُدْخِلَ</button>
+            <button class="option-btn" onclick="selectMcq(this)">يَغْفِرُ</button>
+        </div>
+
+        <button class="eval-btn" onclick="checkAnswer(this)">إجابة</button>
+
+        <div class="status-popup-row">
+            <div class="answer-evaluation-yes popup-box" style="display: none;">
+                <span>أحسنت! إجابة صحيحة 🎉</span>
+            </div>
+
+            <div class="answer-evaluation-no popup-box" style="display: none;">
+                <span>إجابة خاطئة ❌</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="lesson-content-page5" class="quiz-page fade-in active" style="display: none;">
+        <div class="question-header">
+            <span class="q-number">الأسئلة 5</span>
+            <h2 class="question-text">حَدِّدْ هَلِ الْعِبَارَةُ الْآتِيَةُ صَحِيحَةٌ أَمْ خَاطِئَةٌ</h2>
+        </div>
+
+        <div class="question-card" dir="rtl">
+            <h2 class="arabic-sentence">نَطْلُبُ الرَّحْمَةَ وَالْمَغْفِرَةَ لِلْمَيِّتِ.</h2>
+        </div>
+
+        <div class="mcq-options">
+            <button class="option-btn correct-option" onclick="selectMcq(this)">صحيح</button>
+            <button class="option-btn" onclick="selectMcq(this)">خطأ</button>
+        </div>
+
+        <button class="eval-btn" onclick="checkAnswer(this)">إجابة</button>
+
+        <div class="status-popup-row">
+            <div class="answer-evaluation-yes popup-box" style="display: none;">
+                <span>أحسنت! إجابة صحيحة 🎉</span>
+            </div>
+
+            <div class="answer-evaluation-no popup-box" style="display: none;">
+                <span>إجابة خاطئة ❌</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="lesson-content-page6" class="quiz-page fade-in active" style="display: none;">
+        <div class="question-header">
+            <span class="q-number">الأسئلة 6</span>
+            <h2 class="question-text">حَدِّدْ هَلِ الْعِبَارَةُ الْآتِيَةُ صَحِيحَةٌ أَمْ خَاطِئَةٌ</h2>
+        </div>
+
+        <div class="question-card" dir="rtl">
+            <h2 class="arabic-sentence">يُقْرَأُ هَذَا الدُّعَاءُ فِي صَلَاةِ الْعِيدِ.</h2>
+        </div>
+
+        <div class="mcq-options">
+            <button class="option-btn" onclick="selectMcq(this)">صحيح</button>
+            <button class="option-btn correct-option" onclick="selectMcq(this)">خطأ</button>
+        </div>
+
+        <button class="eval-btn" onclick="checkAnswer(this)">إجابة</button>
+
+        <div class="status-popup-row">
+            <div class="answer-evaluation-yes popup-box" style="display: none;">
+                <span>أحسنت! إجابة صحيحة 🎉</span>
+            </div>
+
+            <div class="answer-evaluation-no popup-box" style="display: none;">
+                <span>إجابة خاطئة ❌</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="lesson-content-page7" class="quiz-page fade-in active" style="display: none;">
+        <div class="question-header">
+            <h2 class="question-text">صَحِّحِ الْخَطَأَ فِي الْجُمْلَةِ الْآتِيَةِ (اُكْتُبِ الْكَلِمَةَ الصَّحِيحَةَ)</h2>
+        </div>
+
+        <div class="question-card" dir="rtl">
+            <h2 class="arabic-sentence">يُقْرَأُ هَذَا الدُّعَاءُ فِي صَلَاةِ <span class="key-word">الْعِيدِ</span>.</h2>
+        </div>
+
+        <div class="determine-container">
+            <label>التَّصْحِيحُ</label>
+            <input type="text" class="determine-pos text-input arabic-input" placeholder="اكتب التصحيح هنا...">
+        </div>
+
+        <button class="eval-btn"
+            data-determine="الْجَنَازَةِ,الجنازة"
+            onclick="checkDetermine(this)">إجابة
+        </button>
+
+        <div class="answer-evaluation-yes popup-box" style="display: none;">
+            <span>أحسنت! إجابة صحيحة 🎉</span>
+        </div>
+
+        <div class="answer-evaluation-no popup-box" style="display: none;">
+            <span>إجابة خاطئة ❌ — الصواب: الْجَنَازَةِ</span>
+        </div>
+    </div>
+
+    <div id="lesson-content-page8" class="quiz-page fade-in active" style="display: none;">
+        <div class="question-header">
+            <span class="q-number">الأسئلة 7</span>
+            <h2 class="question-text">حَدِّدْ هَلِ الْعِبَارَةُ الْآتِيَةُ صَحِيحَةٌ أَمْ خَاطِئَةٌ</h2>
+        </div>
+
+        <div class="question-card" dir="rtl">
+            <h2 class="arabic-sentence">"وَاغْسِلْهُ بِالْمَاءِ" دُعَاءٌ لِطَلَبِ تَوْسِيعِ الْقَبْرِ.</h2>
+        </div>
+
+        <div class="mcq-options">
+            <button class="option-btn" onclick="selectMcq(this)">صحيح</button>
+            <button class="option-btn correct-option" onclick="selectMcq(this)">خطأ</button>
+        </div>
+
+        <button class="eval-btn" onclick="checkAnswer(this)">إجابة</button>
+
+        <div class="status-popup-row">
+            <div class="answer-evaluation-yes popup-box" style="display: none;">
+                <span>أحسنت! إجابة صحيحة 🎉</span>
+            </div>
+
+            <div class="answer-evaluation-no popup-box" style="display: none;">
+                <span>إجابة خاطئة ❌</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="lesson-content-page9" class="quiz-page fade-in active" style="display: none;">
+        <div class="question-header">
+            <h2 class="question-text">صَحِّحِ الْخَطَأَ فِي الْجُمْلَةِ الْآتِيَةِ (اُكْتُبِ الْكَلِمَةَ الصَّحِيحَةَ)</h2>
+        </div>
+
+        <div class="question-card" dir="rtl">
+            <h2 class="arabic-sentence">"وَاغْسِلْهُ بِالْمَاءِ" دُعَاءٌ لِطَلَبِ <span class="key-word">تَوْسِيعِ الْقَبْرِ</span>.</h2>
+        </div>
+
+        <div class="determine-container">
+            <label>التَّصْحِيحُ</label>
+            <input type="text" class="determine-pos text-input arabic-input" placeholder="اكتب التصحيح هنا...">
+        </div>
+
+        <button class="eval-btn"
+            data-determine="الْمَغْفِرَةِ,المغفرة,تَطْهِيرِ الْمَيِّتِ مِنَ الذُّنُوبِ,تطهير الميت من الذنوب,الْغُسْلِ وَالتَّطْهِيرِ,الغسل والتطهير"
+            onclick="checkDetermine(this)">إجابة
+        </button>
+
+        <div class="answer-evaluation-yes popup-box" style="display: none;">
+            <span>أحسنت! إجابة صحيحة 🎉</span>
+        </div>
+
+        <div class="answer-evaluation-no popup-box" style="display: none;">
+            <span>إجابة خاطئة ❌ — الصواب: الْمَغْفِرَةِ</span>
+        </div>
+    </div>
+
+    <div id="lesson-content-page10" class="quiz-page fade-in active" style="display: none;">
+        <div class="question-header">
+            <span class="q-number">الأسئلة 8</span>
+            <h2 class="question-text">حَدِّدْ هَلِ الْعِبَارَةُ الْآتِيَةُ صَحِيحَةٌ أَمْ خَاطِئَةٌ</h2>
+        </div>
+
+        <div class="question-card" dir="rtl">
+            <h2 class="arabic-sentence">نَسْأَلُ اللَّهَ أَنْ يُنَقِّيَ الْمَيِّتَ مِنَ الْخَطَايَا.</h2>
+        </div>
+
+        <div class="mcq-options">
+            <button class="option-btn correct-option" onclick="selectMcq(this)">صحيح</button>
+            <button class="option-btn" onclick="selectMcq(this)">خطأ</button>
+        </div>
+
+        <button class="eval-btn" onclick="checkAnswer(this)">إجابة</button>
+
+        <div class="status-popup-row">
+            <div class="answer-evaluation-yes popup-box" style="display: none;">
+                <span>أحسنت! إجابة صحيحة 🎉</span>
+            </div>
+
+            <div class="answer-evaluation-no popup-box" style="display: none;">
+                <span>إجابة خاطئة ❌</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-nav-group">
+        <button type="button" id="prev-page-btn" class="page-step-btn prev-btn" aria-label="Previous page">
+            <span class="btn-ar" dir="rtl">السابق</span>
+            <span class="btn-en">Previous</span>
+        </button>
+
+        <button type="button" id="next-page-btn" class="page-step-btn next-btn" aria-label="Next page">
+            <span class="btn-ar" dir="rtl">التالي</span>
+            <span class="btn-en">Next</span>
+        </button>
+    </div>
+
+    <script src="../js/tadrib.js"></script>
+</body>
+</html>

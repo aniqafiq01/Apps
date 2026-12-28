@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Select Surah - Arabic for Understanding Ibadah</title>
+    <link rel="stylesheet" href="../../css/css.css">
+</head>
+<body>
+
+    <div id="surah-menu-page" class="surah-screen">
+        <header class="surah-header">
+            <h2>اللُّعْبَاتُ</h2>
+            <p>Games</p>
+        </header>
+
+        <div id="surah-grid" class="surah-grid-container">
+            <button type="button" class="surah-card" aria-label="وِجْهَةُ النَّظَرِ - POV Game" onclick="window.location.href='./wijhat-nazar-game.html'">
+                <img class="surah-choice-img" src="../assets/povgame.jpeg" alt="وِجْهَةُ النَّظَرِ">
+                <span class="surah-name-ar" dir="rtl">وِجْهَةُ النَّظَرِ</span>
+                <span class="surah-name-en">POV Game</span>
+            </button>
+        </div>
+
+        <footer class="surah-footer">
+            <button id="back-to-choices" class="action-btn surah-back-btn">ارجع / Back to Topics</button>
+        </footer>
+    </div>
+
+    <script>
+        const surahGrid = document.getElementById("surah-grid");
+        const backToChoicesBtn = document.getElementById("back-to-choices");
+
+        if (backToChoicesBtn) {
+            backToChoicesBtn.addEventListener("click", () => {
+                window.location.href = "../index.html";
+            });
+        }
+    </script>
+</body>
+</html>

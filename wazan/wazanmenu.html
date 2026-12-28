@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>فائدة صرفية — Arabic Wazn Explorer</title>
+    <link rel="stylesheet" href="../css/css.css">
+    <style>
+        /* ==========================================================================
+           Wazn / Sarf Interactive Explorer Styles
+           ========================================================================== */
+        .wazn-screen {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: clamp(12px, 2.2vh, 22px) 14px 32px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* Header Banner */
+        .wazn-header {
+            background: #fffdf7;
+            border: 1px solid rgba(15, 81, 50, 0.22);
+            border-top: 4px solid #15803d;
+            border-radius: 18px;
+            padding: 14px 18px;
+            box-shadow: 0 8px 20px rgba(15, 45, 25, 0.08);
+        }
+
+        .wazn-header h2 {
+            margin: 0;
+            font-size: clamp(1.35rem, 3.4vw, 1.9rem);
+            color: #0f5132;
+        }
+
+        .wazn-header p {
+            margin: 4px 0 0;
+            font-family: Arial, sans-serif;
+            font-size: clamp(0.82rem, 2vw, 0.98rem);
+            color: #475569;
+        }
+
+        /* Lesson Filter Bar */
+        .lesson-selector-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .lesson-pill {
+            background: rgba(255, 253, 247, 0.85);
+            border: 1.5px solid rgba(15, 81, 50, 0.25);
+            border-radius: 12px;
+            padding: 7px 14px;
+            font-family: 'Amiri', Arial, sans-serif;
+            font-size: clamp(0.9rem, 2.1vw, 1.05rem);
+            font-weight: bold;
+            color: #0f5132;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .lesson-pill:hover {
+            background: #dcfce7;
+        }
+
+        .lesson-pill.active {
+            background: #5a22dd;
+            color: #ffffff;
+            border-color: #5a22dd;
+            box-shadow: 0 3px 8px rgba(90, 34, 221, 0.25);
+        }
+
+        /* Mode Switcher Tabs (Explore Roots vs Pattern Guide) */
+        .wazn-tabs {
+            display: flex;
+            gap: 10px;
+            background: rgba(255, 253, 247, 0.78);
+            padding: 6px;
+            border-radius: 14px;
+            border: 1px solid rgba(15, 81, 50, 0.15);
+        }
+
+        .wazn-tab-btn {
+            flex: 1;
+            padding: 10px 8px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: #1e293b;
+            font-family: 'Amiri', Arial, sans-serif;
+            font-size: clamp(0.95rem, 2.3vw, 1.15rem);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .wazn-tab-btn.active {
+            background: #15803d;
+            color: #ffffff;
+            box-shadow: 0 3px 8px rgba(21, 128, 61, 0.28);
+        }
+
+        /* Horizontal Root Selector Pills */
+        .root-selector-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .root-pill {
+            background: #fffdf7;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 999px;
+            padding: 8px 16px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Amiri', Arial, sans-serif;
+            transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+            box-shadow: 0 3px 0 rgba(15, 23, 42, 0.08);
+        }
+
+        .root-pill:hover {
+            transform: translateY(-2px);
+            border-color: #15803d;
+        }
+
+        .root-pill.active {
+            background: #0f5132;
+            color: #ffffff;
+            border-color: #0f5132;
+            box-shadow: 0 3px 0 #082f1d;
+        }
+
+        .root-pill .root-letters {
+            font-size: clamp(1.15rem, 2.6vw, 1.4rem);
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .root-pill .root-meaning {
+            font-family: Arial, sans-serif;
+            font-size: 0.78rem;
+            opacity: 0.88;
+        }
+
+        /* Featured Root Hero Card */
+        .root-hero-card {
+            background: linear-gradient(135deg, #0f5132 0%, #166534 100%);
+            color: #ffffff;
+            border-radius: 20px;
+            padding: clamp(14px, 2.5vw, 22px);
+            box-shadow: 0 10px 24px rgba(15, 45, 25, 0.16);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .root-badge-label {
+            background: rgba(255, 255, 255, 0.16);
+            padding: 3px 12px;
+            border-radius: 999px;
+            font-family: Arial, sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 0.04em;
+        }
+
+        .root-hero-letters {
+            font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+            font-weight: bold;
+            letter-spacing: 8px;
+            color: #fde047;
+        }
+
+        .root-hero-meaning {
+            font-size: clamp(1rem, 2.4vw, 1.25rem);
+            font-family: Arial, sans-serif;
+            color: #dcfce7;
+        }
+
+        /* 2-Column Conjugation / Wazn Cards Grid */
+        .wazn-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: clamp(10px, 2vw, 14px);
+            width: 100%;
+        }
+
+        @media (min-width: 720px) {
+            .wazn-cards-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .morph-card {
+            background: #fffdf7;
+            border: 1.5px solid rgba(15, 23, 42, 0.12);
+            border-radius: 18px;
+            padding: 12px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(15, 45, 25, 0.08);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+            position: relative;
+        }
+
+        .morph-card:hover {
+            transform: translateY(-3px);
+            border-color: #16a34a;
+            box-shadow: 0 10px 20px rgba(15, 45, 25, 0.14);
+        }
+
+        .morph-card.selected {
+            border: 2px solid #5a22dd;
+            background: #f5f3ff;
+        }
+
+        .morph-form-tag {
+            font-size: clamp(0.8rem, 2vw, 0.95rem);
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 999px;
+            width: fit-content;
+        }
+
+        /* Color-coded form tags by grammatical role */
+        .tag-verb { background: #fee2e2; color: #991b1b; }
+        .tag-noun { background: #dbeafe; color: #1e40af; }
+        .tag-doer { background: #dcfce7; color: #166534; }
+        .tag-place { background: #fef3c7; color: #92400e; }
+
+        .morph-arabic-word {
+            font-size: clamp(1.55rem, 3.8vw, 2.05rem);
+            font-weight: bold;
+            color: #0f172a;
+            line-height: 1.45;
+            margin: 2px 0;
+        }
+
+        .morph-pattern-hint {
+            font-family: Arial, sans-serif;
+            font-size: 0.74rem;
+            color: #64748b;
+            background: #f1f5f9;
+            padding: 3px 8px;
+            border-radius: 8px;
+        }
+
+        /* Live Breakdown Drawer (appears when tapping any word card) */
+        .morph-inspector {
+            background: #fffdf7;
+            border: 2px solid #5a22dd;
+            border-radius: 18px;
+            padding: 14px 18px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(90, 34, 221, 0.12);
+        }
+
+        .morph-inspector-title {
+            font-size: clamp(1.1rem, 2.6vw, 1.35rem);
+            font-weight: bold;
+            color: #5a22dd;
+            margin-bottom: 4px;
+        }
+
+        .morph-inspector-desc {
+            font-family: Arial, sans-serif;
+            font-size: clamp(0.88rem, 2.1vw, 1.02rem);
+            color: #1e293b;
+            line-height: 1.5;
+        }
+
+        /* Pattern Guide View */
+        .guide-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .guide-card {
+            background: #fffdf7;
+            border-radius: 16px;
+            border-right: 5px solid #16a34a;
+            padding: 14px 16px;
+            box-shadow: 0 6px 14px rgba(15, 45, 25, 0.08);
+            text-align: right;
+        }
+
+        .guide-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 6px;
+        }
+
+        .guide-ar-title {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            font-weight: bold;
+            color: #0f5132;
+        }
+
+        .guide-formula-pill {
+            font-family: Arial, sans-serif;
+            font-size: 0.8rem;
+            font-weight: bold;
+            background: #ecfccb;
+            color: #365314;
+            padding: 4px 10px;
+            border-radius: 999px;
+            direction: ltr;
+        }
+
+        .guide-langs {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6px;
+            font-family: Arial, sans-serif;
+            font-size: 0.88rem;
+            direction: ltr;
+            text-align: left;
+        }
+
+        @media (min-width: 650px) {
+            .guide-langs {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .guide-lang-box {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 8px 10px;
+            color: #334155;
+        }
+
+        .guide-lang-box strong {
+            color: #0f172a;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wazn-screen">
+        <!-- Header -->
+        <header class="wazn-header">
+            <h2 dir="rtl">فَائِدَةٌ صَرْفِيَّةٌ — أَوْزَانُ الْكَلِمَاتِ</h2>
+            <p>Interactive Arabic Word Patterns (Wazn)</p>
+        </header>
+
+        <!-- Mode Tabs -->
+        <div class="wazn-tabs">
+            <button type="button" id="tab-explorer" class="wazn-tab-btn active" onclick="switchWaznTab('explorer')">
+                تَصْرِيفُ الْكَلِمَاتِ / Root Explorer
+            </button>
+            <button type="button" id="tab-guide" class="wazn-tab-btn" onclick="switchWaznTab('guide')">
+                مَعَانِي الْأَوْزَانِ / Pattern Guide
+            </button>
+        </div>
+
+        <!-- VIEW 1: Root Explorer -->
+        <section id="view-explorer">
+            <!-- Lesson Filter Pills -->
+            <div id="lesson-selector-bar" class="lesson-selector-bar" dir="rtl" style="margin-bottom: 10px;"></div>
+
+            <!-- Root Pills -->
+            <div id="root-selector-bar" class="root-selector-bar" dir="rtl"></div>
+
+            <!-- Active Root Banner -->
+            <div class="root-hero-card" style="margin-top: 12px;">
+                <span class="root-badge-label">الْجَذْرُ / ROOT LETTERS</span>
+                <div id="hero-root-letters" class="root-hero-letters" dir="rtl">ح - م - د</div>
+                <div id="hero-root-meaning" class="root-hero-meaning">Praise | Puji</div>
+            </div>
+
+            <!-- Tap-to-Inspect Live Explanation -->
+            <div id="morph-inspector" class="morph-inspector" style="margin-top: 12px;">
+                <div id="inspector-title" class="morph-inspector-title" dir="rtl">اِضْغَطْ عَلَى أَيِّ كَلِمَةٍ لِتَعْرِفَ وَزْنَهَا</div>
+                <div id="inspector-desc" class="morph-inspector-desc">Tap any Arabic word card below to see its morphological role in English & Malay.</div>
+            </div>
+
+            <!-- 8-Card Grid -->
+            <div id="wazn-cards-grid" class="wazn-cards-grid" dir="rtl" style="margin-top: 12px;"></div>
+        </section>
+
+        <!-- VIEW 2: Pattern Meanings Guide -->
+        <section id="view-guide" class="guide-list" style="display: none;"></section>
+
+        <!-- Back Navigation -->
+        <div class="page-nav-group" style="margin-top: 8px;">
+            <button type="button" class="page-step-btn prev-btn" onclick="window.location.href='../mainpages/choices.html'">
+                <span class="btn-ar" dir="rtl">الرجوع</span>
+                <span class="btn-en">Back to Topics</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="./wazanmenu.js"></script>
+</body>
+</html>
